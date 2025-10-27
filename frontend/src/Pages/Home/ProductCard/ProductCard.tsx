@@ -15,7 +15,7 @@ export default function ProductCard(props) {
   const { data } = props;
   const { id, img, url, name, description, deal } = data; // Destructure `deal` directly
 
-  const { price, currency, storeImg, discount } = deal;
+  const { price, currency, storeImg, discount } = deal || {};
 
 
 
@@ -31,7 +31,7 @@ export default function ProductCard(props) {
     <Card withBorder className={classes.card}>
       <Link to={`/products/${id}`}>
         <Card.Section className={classes.imageSection}>
-          <img className='h-50' style={{ height: '180px', objectFit: 'contain' }} src={img} alt={name} />
+          <img className='h-50' style={{ height: '180px', width: '100%', objectFit: 'contain' }} src={img} alt={name} />
         </Card.Section>
       </Link>
 

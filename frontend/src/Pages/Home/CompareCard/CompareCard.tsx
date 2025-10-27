@@ -9,7 +9,7 @@ export default function CompareCard(props) {
   const { data, data2 } = props;
   const { id: id1, img: img1, url: url1, name: name1, description: description1, deal: deal1 } = data;
 
-  const { price: price1, currency: currency1, storeImg: storeImg1, discount: discoun1 } = deal1;
+  const { price: price1, currency: currency1, storeImg: storeImg1, discount: discoun1 } = deal1 || {};
 
 
   const [id2, setId2] = useState('');
@@ -67,7 +67,7 @@ export default function CompareCard(props) {
 <Card withBorder  style={{ display: 'flex', flexDirection: 'row', alignContent: 'center', alignItems: 'center', }} onClick={handleCardClick}>
 
   <Card.Section>
-    <img className='p-1 pl-2 pt-5' style={{ height: '110px', width: '110px' }} src={img1} alt={name1} />
+    <img className='p-1 pl-2 pt-5' style={{ height: '110px', width: '110px', objectFit: 'contain' }} src={img1} alt={name1} />
   </Card.Section>
 
   <Card.Section className={classes.section} style={{ flex: 1, marginLeft: '2rem', justifyContent: 'start' }}>

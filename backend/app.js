@@ -449,27 +449,217 @@ app.get("/motorola", async (req, res) => {
 // });
 
 
-const cachedData = {};
+function getNameFromProductId(productId) {
+  // e.g. apple_iphone_15_plus-12558 -> Apple iPhone 15 Plus
+  const parts = productId.split('-');
+  const model = parts[0].replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+  return model;
+}
 
 app.get("/products/:productId", async (req, res) => {
   try {
     const { productId } = req.params;
     console.log(productId);
 
-    if (cachedData[productId]) {
-      // If the data for this productId is already in the cache, return it
-      console.log("Data found in cache.");
-      return res.json(cachedData[productId]);
+    const name = getNameFromProductId(productId);
+    console.log('Formatted name:', name);
+
+    // Query local DB for detailed specs
+    const query = `SELECT * FROM phonespec WHERE name = ?`;
+    const productData = await db.get(query, [name]);
+
+    if (!productData) {
+      console.log('Detailed specs not found, using basic info');
+      // Get basic info from brand table
+      const parts = productId.split('_');
+      const brand = parts[0].toLowerCase();
+      const basicQuery = `SELECT * FROM ${brand} WHERE new_id = ? LIMIT 1`;
+      const basicData = await db.get(basicQuery, [productId]);
+
+      if (!basicData) {
+        return res.status(404).json({ error: "Product not found" });
+      }
+
+      const device = {
+        name: basicData.name,
+        img: basicData.image_public_id ? cloudinary.url(basicData.image_public_id) : null,
+        detailSpec: [
+          {
+            title: "Network",
+            specifications: []
+          },
+          {
+            title: "Launch",
+            specifications: []
+          },
+          {
+            title: "Body",
+            specifications: []
+          },
+          {
+            title: "Display",
+            specifications: []
+          },
+          {
+            title: "Platform",
+            specifications: []
+          },
+          {
+            title: "Memory",
+            specifications: []
+          },
+          {
+            title: "Main Camera",
+            specifications: []
+          },
+          {
+            title: "Selfie camera",
+            specifications: []
+          },
+          {
+            title: "Sound",
+            specifications: []
+          },
+          {
+            title: "Comms",
+            specifications: []
+          },
+          {
+            title: "Features",
+            specifications: []
+          },
+          {
+            title: "Battery",
+            specifications: []
+          },
+          {
+            title: "Misc",
+            specifications: [
+              { name: "Price", value: basicData.price || "" }
+            ]
+          }
+        ]
+      };
+
+      res.json(device);
+      return;
     }
 
-    const device = await gsmarena.catalog.getDevice(productId);
-    console.log(device);
-
-    // Call initializePhonespecTable to create or update the table
-    // await initializePhonespecTable(device);  // Uncomment if needed
-
-    // Cache the data for future use
-    cachedData[productId] = device;
+    // Format like GSM Arena response
+    const device = {
+      name: productData.name,
+      img: productData.image_public_id ? cloudinary.url(productData.image_public_id) : null,
+      detailSpec: [
+        {
+          title: "Network",
+          specifications: [
+            { name: "Technology", value: productData.technology || "" },
+            { name: "2G bands", value: productData["2G_bands"] || "" },
+            { name: "3G bands", value: productData["3G_bands"] || "" },
+            { name: "4G bands", value: productData["4G_bands"] || "" },
+            { name: "5G bands", value: productData["5G_bands"] || "" },
+            { name: "Speed", value: productData.speed || "" }
+          ]
+        },
+        {
+          title: "Launch",
+          specifications: [
+            { name: "Announced", value: productData.announced || "" },
+            { name: "Status", value: productData.status || "" }
+          ]
+        },
+        {
+          title: "Body",
+          specifications: [
+            { name: "Dimensions", value: productData.dimensions || "" },
+            { name: "Weight", value: productData.weight || "" },
+            { name: "Build", value: productData.build || "" },
+            { name: "SIM", value: productData.sim || "" }
+          ]
+        },
+        {
+          title: "Display",
+          specifications: [
+            { name: "Type", value: productData.display_type || "" },
+            { name: "Size", value: productData.display_size || "" },
+            { name: "Resolution", value: productData.resolution || "" }
+          ]
+        },
+        {
+          title: "Platform",
+          specifications: [
+            { name: "OS", value: productData.platform_os || "" },
+            { name: "Chipset", value: productData.chipset || "" },
+            { name: "CPU", value: productData.cpu || "" },
+            { name: "GPU", value: productData.gpu || "" }
+          ]
+        },
+        {
+          title: "Memory",
+          specifications: [
+            { name: "Card slot", value: productData.card_slot || "" },
+            { name: "Internal", value: productData.internal_storage || "" }
+          ]
+        },
+        {
+          title: "Main Camera",
+          specifications: [
+            { name: "Triple", value: productData.main_camera || "" },
+            { name: "Features", value: productData.main_camera_features || "" },
+            { name: "Video", value: productData.main_camera_video || "" }
+          ]
+        },
+        {
+          title: "Selfie camera",
+          specifications: [
+            { name: "Dual", value: productData.selfie_camera || "" },
+            { name: "Features", value: productData.selfie_camera_features || "" },
+            { name: "Video", value: productData.selfie_camera_video || "" }
+          ]
+        },
+        {
+          title: "Sound",
+          specifications: [
+            { name: "Loudspeaker", value: productData.loudspeaker || "" },
+            { name: "3.5mm jack", value: productData["3.5mm_jack"] || "" }
+          ]
+        },
+        {
+          title: "Comms",
+          specifications: [
+            { name: "WLAN", value: productData.wlan || "" },
+            { name: "Bluetooth", value: productData.bluetooth || "" },
+            { name: "Positioning", value: productData.positioning || "" },
+            { name: "NFC", value: productData.nfc || "" },
+            { name: "Radio", value: productData.radio || "" },
+            { name: "USB", value: productData.usb || "" }
+          ]
+        },
+        {
+          title: "Features",
+          specifications: [
+            { name: "Sensors", value: productData.sensors || "" }
+          ]
+        },
+        {
+          title: "Battery",
+          specifications: [
+            { name: "Type", value: productData.battery_type || "" },
+            { name: "Charging", value: productData.charging || "" }
+          ]
+        },
+        {
+          title: "Misc",
+          specifications: [
+            { name: "Colors", value: productData.colors || "" },
+            { name: "Models", value: productData.models || "" },
+            { name: "SAR", value: productData.sar_head || "" },
+            { name: "SAR EU", value: productData.sar_eu_body || "" },
+            { name: "Price", value: productData.price || "" }
+          ]
+        }
+      ]
+    };
 
     res.json(device);
   } catch (error) {
@@ -516,11 +706,32 @@ app.get("/products/:productId", async (req, res) => {
 
 app.get("/", async (req, res) => {
   try {
-    // Fetch deals from GSM Arena
-    const deals = await gsmarena.deals.getDeals();
-    res.json(deals);
+    // Combine data from all brand tables to show products on home page
+    const brands = ['apple', 'samsung', 'xiaomi', 'oneplus', 'google', 'motorola'];
+    let allProducts = [];
+
+    for (const brand of brands) {
+      const query = `SELECT id, name, image_public_id, description, new_id, price, '${brand}' as brand FROM ${brand}`;
+      const products = await db.all(query);
+
+      const formattedProducts = products.map((product) => ({
+        id: product.id,
+        name: product.name,
+        img: product.image_public_id ? cloudinary.url(product.image_public_id) : null,
+        description: product.description,
+        new_id: product.new_id,
+        price: product.price,
+        brand: product.brand
+      }));
+
+      allProducts = [...allProducts, ...formattedProducts];
+    }
+
+    console.log(`Returning ${allProducts.length} products for home page`);
+    res.json(allProducts);
+
   } catch (error) {
-    console.error('Error:', error);
+    console.error('Error fetching home products:', error);
     res.status(500).json({ error: "Internal Server Error" });
   }
 });

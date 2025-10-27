@@ -95,35 +95,35 @@ function HomePage() {
           <img
             src="https://picsum.photos/800/800"
             alt="Random Image 1"
-            style={{ width: '100%', height: '360px', borderRadius: '6px', objectFit: 'fill' }}
+            style={{ width: '100%', height: '360px', borderRadius: '6px', objectFit: 'contain' }}
           />
           <Grid gutter="md">
             <Grid.Col>
               <img
                 src="https://picsum.photos/800/400"
                 alt="Random Image 2"
-                style={{ width: '100%', height: '200px', borderRadius: '6px', objectFit: 'fill' }}
+                style={{ width: '100%', height: '200px', borderRadius: '6px', objectFit: 'contain' }}
               />
             </Grid.Col>
             <Grid.Col span={4}>
               <img
                 src="https://picsum.photos/800/600"
                 alt="Random Image 3"
-                style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'fill' }}
+                style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'contain' }}
               />
             </Grid.Col>
             <Grid.Col span={4}>
               <img
                 src="https://picsum.photos/800/600"
                 alt="Random Image 4"
-                style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'fill' }}
+                style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'contain' }}
               />
             </Grid.Col>
             <Grid.Col span={4}>
               <img
                 src="https://picsum.photos/800/600"
                 alt="Random Image 5"
-                style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'fill' }}
+                style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'contain' }}
               />
             </Grid.Col>
           </Grid>

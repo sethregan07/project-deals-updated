@@ -9,7 +9,7 @@ export default function SmallCard(props) {
   const { data } = props;
   const { id, img, url, name, description, deal } = data; // Destructure `deal` directly
 
-  const { price, currency, storeImg, discount } = deal;
+  const { price, currency, storeImg, discount } = deal || {};
 
   // State variable to track the click status
   const [isClicked, setIsClicked] = useState(false);
@@ -31,7 +31,7 @@ export default function SmallCard(props) {
 <Card withBorder  style={{ display: 'flex', flexDirection: 'row', alignContent: 'center', alignItems: 'center', }} onClick={handleCardClick}>
 
   <Card.Section>
-    <img className='p-1 pl-2 pt-5' style={{ height: '110px', width: '110px' }} src={img} alt={name} />
+    <img className='p-1 pl-2 pt-5' style={{ height: '110px', width: '110px', objectFit: 'contain' }} src={img} alt={name} />
   </Card.Section>
 
   <Card.Section className={classes.section} style={{ flex: 1, marginLeft: '2rem', justifyContent: 'start' }}>
