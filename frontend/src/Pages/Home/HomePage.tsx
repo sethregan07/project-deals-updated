@@ -89,40 +89,40 @@ function HomePage() {
   </div>
 </div>
 
-      {/* The Grid with Unsplash images */}
+      {/* The Grid with random images */}
       <Container my="md" >
         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
           <img
-            src="https://source.unsplash.com/random/800x800/?nature"
-            alt="Image 1"
+            src="https://picsum.photos/800/800"
+            alt="Random Image 1"
             style={{ width: '100%', height: '360px', borderRadius: '6px', objectFit: 'fill' }}
           />
           <Grid gutter="md">
             <Grid.Col>
               <img
-                src="https://source.unsplash.com/random/800x400/?city"
-                alt="Image 2"
+                src="https://picsum.photos/800/400"
+                alt="Random Image 2"
                 style={{ width: '100%', height: '200px', borderRadius: '6px', objectFit: 'fill' }}
               />
             </Grid.Col>
             <Grid.Col span={4}>
               <img
-                src="https://source.unsplash.com/random/800x800/?event"
-                alt="Image 3"
+                src="https://picsum.photos/800/600"
+                alt="Random Image 3"
                 style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'fill' }}
               />
             </Grid.Col>
             <Grid.Col span={4}>
               <img
-                src="https://source.unsplash.com/random/800x800/?technology"
-                alt="Image 4"
+                src="https://picsum.photos/800/600"
+                alt="Random Image 4"
                 style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'fill' }}
               />
             </Grid.Col>
             <Grid.Col span={4}>
               <img
-                src="https://source.unsplash.com/random/800x800/?ai"
-                alt="Image 4"
+                src="https://picsum.photos/800/600"
+                alt="Random Image 5"
                 style={{ width: '100%', height: '100%', borderRadius: '6px', objectFit: 'fill' }}
               />
             </Grid.Col>

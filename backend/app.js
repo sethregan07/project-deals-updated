@@ -449,34 +449,34 @@ app.get("/motorola", async (req, res) => {
 // });
 
 
-// const cachedData = {};
+const cachedData = {};
 
-// app.get("/products/:productId", async (req, res) => {
-//   try {
-//     const { productId } = req.params;
-//     console.log(productId);
+app.get("/products/:productId", async (req, res) => {
+  try {
+    const { productId } = req.params;
+    console.log(productId);
 
-//     if (cachedData[productId]) {
-//       // If the data for this productId is already in the cache, return it
-//       console.log("Data found in cache.");
-//       return res.json(cachedData[productId]);
-//     }
+    if (cachedData[productId]) {
+      // If the data for this productId is already in the cache, return it
+      console.log("Data found in cache.");
+      return res.json(cachedData[productId]);
+    }
 
-//     const device = await gsmarena.catalog.getDevice(productId);
-//     console.log(device);
+    const device = await gsmarena.catalog.getDevice(productId);
+    console.log(device);
 
-//     // Call initializePhonespecTable to create or update the table
-//     await initializePhonespecTable(device);
+    // Call initializePhonespecTable to create or update the table
+    // await initializePhonespecTable(device);  // Uncomment if needed
 
-//     // Cache the data for future use
-//     cachedData[productId] = device;
+    // Cache the data for future use
+    cachedData[productId] = device;
 
-//     res.json(device);
-//   } catch (error) {
-//     console.error('Error:', error);
-//     res.status(500).json({ error: "Internal Server Error" });
-//   }
-// });
+    res.json(device);
+  } catch (error) {
+    console.error('Error:', error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
 
 // async function initializePhonespecTable(device) {
 //   try {
@@ -577,4 +577,3 @@ app.get("/", async (req, res) => {
 //     res.status(500).json({ error: 'Internal Server Error' });
 //   }
 // });
-
